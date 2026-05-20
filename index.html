@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Royal Barber Shop</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#111;
+      color:white;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* Navbar */
+
+    .navbar{
+      width:100%;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#000;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#d4af37;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    .nav-links a:hover{
+      color:#d4af37;
+    }
+
+    .book-btn{
+      background:#d4af37;
+      color:#000 !important;
+      padding:10px 18px;
+      border-radius:5px;
+      font-weight:600;
+    }
+
+    /* Hero Section */
+
+    .hero{
+      height:90vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?q=80&w=1400&auto=format&fit=crop')
+      center/cover;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero-content h1{
+      font-size:65px;
+      margin-bottom:20px;
+      color:#d4af37;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      margin-bottom:30px;
+      color:#ddd;
+    }
+
+    .hero-btn{
+      text-decoration:none;
+      background:#d4af37;
+      color:#000;
+      padding:14px 30px;
+      border-radius:5px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .hero-btn:hover{
+      background:white;
+    }
+
+    /* Common Section */
+
+    section{
+      padding:80px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#d4af37;
+    }
+
+    /* Services */
+
+    .service-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .service-card{
+      background:#1b1b1b;
+      padding:35px;
+      border-radius:10px;
+      text-align:center;
+      transition:0.3s;
+      border:1px solid #333;
+    }
+
+    .service-card:hover{
+      transform:translateY(-8px);
+      border-color:#d4af37;
+    }
+
+    .service-card h3{
+      margin-bottom:15px;
+      color:#d4af37;
+    }
+
+    .service-card p{
+      color:#bbb;
+      line-height:1.8;
+    }
+
+    /* Appointment */
+
+    .appointment{
+      background:#1b1b1b;
+      border-radius:15px;
+    }
+
+    .appointment-form{
+      max-width:700px;
+      margin:auto;
+    }
+
+    .appointment-form input,
+    .appointment-form select,
+    .appointment-form textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:20px;
+      border:none;
+      border-radius:5px;
+      background:#2a2a2a;
+      color:white;
+      outline:none;
+    }
+
+    .appointment-form button{
+      width:100%;
+      padding:15px;
+      background:#d4af37;
+      color:black;
+      border:none;
+      border-radius:5px;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* Gallery */
+
+    .gallery-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery-container img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      border-radius:10px;
+      transition:0.3s;
+    }
+
+    .gallery-container img:hover{
+      transform:scale(1.03);
+    }
+
+    /* Packages */
+
+    .package-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .package-card{
+      background:#1b1b1b;
+      padding:40px 30px;
+      border-radius:10px;
+      text-align:center;
+      border:1px solid #333;
+      transition:0.3s;
+    }
+
+    .package-card:hover{
+      border-color:#d4af37;
+      transform:translateY(-8px);
+    }
+
+    .package-card h3{
+      color:#d4af37;
+      margin-bottom:15px;
+    }
+
+    .price{
+      font-size:40px;
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    .package-card p{
+      margin:10px 0;
+      color:#bbb;
+    }
+
+    .package-card button{
+      margin-top:20px;
+      padding:12px 25px;
+      border:none;
+      background:#d4af37;
+      color:black;
+      border-radius:5px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    /* About */
+
+    .about{
+      display:flex;
+      gap:40px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .about img{
+      flex:1;
+      width:100%;
+      border-radius:12px;
+    }
+
+    .about-text{
+      flex:1;
+    }
+
+    .about-text h2{
+      color:#d4af37;
+      margin-bottom:20px;
+      font-size:40px;
+    }
+
+    .about-text p{
+      color:#bbb;
+      line-height:1.9;
+    }
+
+    /* Contact */
+
+    .contact-form{
+      max-width:700px;
+      margin:auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:20px;
+      border:none;
+      border-radius:5px;
+      background:#1b1b1b;
+      color:white;
+      outline:none;
+    }
+
+    .contact-form button{
+      background:#d4af37;
+      color:black;
+      padding:14px 28px;
+      border:none;
+      border-radius:5px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* Footer */
+
+    footer{
+      background:#000;
+      text-align:center;
+      padding:20px;
+      color:#aaa;
+    }
+
+    /* Responsive */
+
+    @media(max-width:768px){
+
+      .navbar{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:42px;
+      }
+
+      .about{
+        flex-direction:column;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  <!-- Navbar -->
+
+  <nav class="navbar">
+
+    <div class="logo">Royal Barber</div>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Book Appointment</a></li>
+      <li><a href="#">Gallery</a></li>
+      <li><a href="#">Offers</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#" class="book-btn">Book Now</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Classic Cuts & Modern Style</h1>
+
+      <p>
+        Premium barber services with professional grooming and luxury experience.
+      </p>
+
+      <a href="#" class="hero-btn">Book Appointment</a>
+
+    </div>
+
+  </section>
+
+  <!-- Services -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Our Services</h2>
+    </div>
+
+    <div class="service-container">
+
+      <div class="service-card">
+        <h3>Hair Cutting</h3>
+        <p>Modern and stylish haircuts by professional barbers.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Beard Styling</h3>
+        <p>Perfect beard trimming and shaping for a sharp look.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Hair Wash</h3>
+        <p>Refreshing hair wash and scalp treatment service.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Facial</h3>
+        <p>Luxury facial treatments for clean and glowing skin.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Appointment -->
+
+  <section class="appointment">
+
+    <div class="section-title">
+      <h2>Book Appointment</h2>
+    </div>
+
+    <form class="appointment-form">
+
+      <input type="text" placeholder="Your Name">
+
+      <input type="tel" placeholder="Phone Number">
+
+      <select>
+        <option>Select Service</option>
+        <option>Hair Cut</option>
+        <option>Beard Styling</option>
+        <option>Hair Wash</option>
+        <option>Facial</option>
+      </select>
+
+      <input type="date">
+
+      <textarea rows="5" placeholder="Additional Message"></textarea>
+
+      <button type="submit">Book Now</button>
+
+    </form>
+
+  </section>
+
+  <!-- Gallery -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Gallery</h2>
+    </div>
+
+    <div class="gallery-container">
+
+      <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+  </section>
+
+  <!-- Offers -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Offers & Packages</h2>
+    </div>
+
+    <div class="package-container">
+
+      <div class="package-card">
+
+        <h3>Basic Package</h3>
+
+        <div class="price">Rs 999</div>
+
+        <p>Hair Cut</p>
+        <p>Hair Wash</p>
+        <p>Basic Styling</p>
+
+        <button>Choose Plan</button>
+
+      </div>
+
+      <div class="package-card">
+
+        <h3>Premium Package</h3>
+
+        <div class="price">Rs 1999</div>
+
+        <p>Hair Cut</p>
+        <p>Beard Styling</p>
+        <p>Facial</p>
+        <p>Hair Wash</p>
+
+        <button>Choose Plan</button>
+
+      </div>
+
+      <div class="package-card">
+
+        <h3>VIP Package</h3>
+
+        <div class="price">Rs 2999</div>
+
+        <p>Luxury Grooming</p>
+        <p>Premium Facial</p>
+        <p>Beard Styling</p>
+        <p>Massage</p>
+
+        <button>Choose Plan</button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- About -->
+
+  <section class="about">
+
+    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop">
+
+    <div class="about-text">
+
+      <h2>About Us</h2>
+
+      <p>
+        Royal Barber Shop provides premium grooming services with experienced barbers and modern styling techniques. 
+        We focus on quality, comfort and customer satisfaction to give every client a luxury experience.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Contact Us</h2>
+    </div>
+
+    <form class="contact-form">
+
+      <input type="text" placeholder="Your Name">
+
+      <input type="email" placeholder="Your Email">
+
+      <textarea rows="5" placeholder="Your Message"></textarea>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <p>© 2026 Royal Barber Shop | All Rights Reserved</p>
+
+  </footer>
+
+</body>
+
+<script type="text/javascript">
+    (function(d, m){
+        var kommunicateSettings = 
+            {"appId":"346a66c1af0f49aaf9de15eb55e7ba073","popupWidget":true,"automaticChatOpenOnNavigation":true};
+        var s = document.createElement("script"); s.type = "text/javascript"; s.async = true;
+        s.src = "https://widget.kommunicate.io/kommunicate-widget-3.0.min.js";
+        var h = document.getElementsByTagName("head")[0]; h.appendChild(s);
+        window.kommunicate = m; m._globals = kommunicateSettings;
+    })(document, window.kommunicate || {});
+/* NOTE : Use web server to view HTML files as real-time update will not work if you directly open the HTML file in the browser. */
+</script>
+
+
+
+
+</html>
+```
